@@ -9,13 +9,6 @@ from sklearn.preprocessing import MinMaxScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-st.set_page_config(
-    page_title="Klasifikasi KNN | Machine Learning",
-    page_icon="🎯",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
 st.markdown("""
 <style>
     .main-header {

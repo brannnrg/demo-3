@@ -8,13 +8,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB, CategoricalNB
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-st.set_page_config(
-    page_title="Klasifikasi Naive Bayes | Machine Learning",
-    page_icon="📊",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
 st.markdown("""
 <style>
     .main-header {
