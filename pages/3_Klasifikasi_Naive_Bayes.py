@@ -47,7 +47,7 @@ st.markdown("""
 st.markdown("""
 <div class="main-header">
     <h1>Klasifikasi Naive Bayes (GaussianNB &amp; CategoricalNB)</h1>
-    <p>Evaluasi dan perbandingan algoritma Naive Bayes pada dataset Balance Scale dan Iris dengan 3 skenario split</p>
+    <p>Evaluasi algoritma Naive Bayes pada dataset Balance Scale dan Iris dengan 3 skenario split</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -122,10 +122,9 @@ nb_model = build_nb_model(nb_variant).fit(x_train, y_train)
 y_pred = nb_model.predict(x_test)
 akurasi_aktif = accuracy_score(y_test, y_pred)
 
-tab1, tab2, tab3, tab4 = st.tabs([
+tab1, tab2, tab3 = st.tabs([
     "Eksplorasi Data",
     "Evaluasi Model Aktif",
-    "Perbandingan GaussianNB vs CategoricalNB",
     "Klasifikasi Data Baru",
 ])
 
@@ -190,60 +189,6 @@ with tab2:
         st.dataframe(pd.DataFrame(rep).transpose(), use_container_width=True)
 
 with tab3:
-    st.subheader("Perbandingan GaussianNB vs CategoricalNB (3 Skenario)")
-    st.caption("Evaluasi menyeluruh pada dataset Balance Scale dan Iris dengan split 80:20, 70:30, dan 60:40 (`random_state=3`).")
-
-    scenarios = [("80:20", 0.2), ("70:30", 0.3), ("60:40", 0.4)]
-    datasets_map = [
-        ("Balance Scale", np.array(df_bal.iloc[:, 1:5].values, dtype=np.float64), np.array(df_bal.iloc[:, 0].tolist())),
-        ("Iris", np.array(df_iris.iloc[:, 1:5].values, dtype=np.float64), np.array(df_iris.iloc[:, 5].tolist())),
-    ]
-
-    rows = []
-    for ds_name, x_ds, y_ds in datasets_map:
-        for sc_label, ts in scenarios:
-            xtr, xts, ytr, yts = train_test_split(x_ds, y_ds, test_size=ts, random_state=3)
-            acc_g = accuracy_score(yts, GaussianNB().fit(xtr, ytr).predict(xts))
-            acc_c = accuracy_score(yts, CategoricalNB().fit(xtr, ytr).predict(xts))
-            rows.append({
-                "Dataset": ds_name,
-                "Skenario": sc_label,
-                "GaussianNB": acc_g,
-                "CategoricalNB": acc_c,
-            })
-
-    df_summary = pd.DataFrame(rows)
-    df_display = df_summary.copy()
-    df_display["GaussianNB"] = df_display["GaussianNB"].map(lambda v: f"{v*100:.2f}%")
-    df_display["CategoricalNB"] = df_display["CategoricalNB"].map(lambda v: f"{v*100:.2f}%")
-    df_display["Selisih (G - C)"] = (df_summary["GaussianNB"] - df_summary["CategoricalNB"]).map(lambda v: f"{v*100:+.2f}%")
-    st.dataframe(df_display, use_container_width=True)
-
-    fig_cmp, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
-    x_pos = np.arange(3)
-    width = 0.35
-
-    for ax, ds_name in zip(axes, ["Balance Scale", "Iris"]):
-        sub = df_summary[df_summary["Dataset"] == ds_name]
-        b1 = ax.bar(x_pos - width / 2, sub["GaussianNB"] * 100, width, label="GaussianNB", color="#2563eb")
-        b2 = ax.bar(x_pos + width / 2, sub["CategoricalNB"] * 100, width, label="CategoricalNB", color="#d97706")
-        ax.set_title(f"Dataset {ds_name}", fontweight="bold")
-        ax.set_xticks(x_pos)
-        ax.set_xticklabels(sub["Skenario"])
-        ax.set_xlabel("Skenario Split")
-        ax.set_ylim(0, 108)
-        ax.grid(axis="y", linestyle="--", alpha=0.5)
-        ax.legend()
-        for bar in list(b1) + list(b2):
-            h = bar.get_height()
-            ax.annotate(f"{h:.1f}%", xy=(bar.get_x() + bar.get_width() / 2, h), xytext=(0, 3),
-                        textcoords="offset points", ha="center", va="bottom", fontsize=9)
-
-    axes[0].set_ylabel("Akurasi (%)")
-    st.pyplot(fig_cmp)
-    plt.close(fig_cmp)
-
-with tab4:
     st.subheader("Klasifikasi Data Baru")
     st.write(f"Masukkan nilai fitur untuk memprediksi kelas menggunakan **{nb_variant}** pada **{dataset_choice}**:")
 
@@ -277,18 +222,6 @@ with tab4:
                 "Probabilitas (%)": [f"{p*100:.2f}%" for p in proba_new],
             })
             st.table(df_proba)
-
-            st.markdown("#### Perbandingan Prediksi di 3 Skenario Split")
-            sc_rows = []
-            for sc_label, ts in [("Skenario 1 (80:20)", 0.2), ("Skenario 2 (70:30)", 0.3), ("Skenario 3 (60:40)", 0.4)]:
-                xtr_s, _, ytr_s, _ = train_test_split(x, y, test_size=ts, random_state=3)
-                m_g = GaussianNB().fit(xtr_s, ytr_s).predict(input_arr)[0]
-                try:
-                    m_c = CategoricalNB().fit(xtr_s, ytr_s).predict(input_arr)[0]
-                except IndexError:
-                    m_c = "Di luar kategori latih"
-                sc_rows.append({"Skenario": sc_label, "GaussianNB": m_g, "CategoricalNB": m_c})
-            st.table(pd.DataFrame(sc_rows))
 
         except IndexError:
             st.warning(
