@@ -11,36 +11,35 @@ from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 st.markdown("""
 <style>
     .main-header {
-        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-        padding: 24px 28px;
-        border-radius: 12px;
-        color: white;
-        margin-bottom: 25px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 20px 24px;
+        border-radius: 10px;
+        color: #0f172a;
+        margin-bottom: 22px;
     }
     .main-header h1 {
-        color: white !important;
+        color: #0f172a !important;
         margin: 0;
-        font-size: 28px;
+        font-size: 26px;
         font-weight: 700;
     }
     .main-header p {
-        color: #e0e7ff !important;
+        color: #475569 !important;
         margin: 6px 0 0 0;
-        font-size: 15px;
+        font-size: 14px;
     }
     .metric-card {
-        background-color: #f8fafc;
+        background-color: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 18px;
         text-align: center;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
     }
     .metric-card h3 {
         margin: 0;
         font-size: 26px;
-        color: #1e3a8a;
+        color: #0f172a;
     }
     .metric-card p {
         margin: 4px 0 0 0;
@@ -49,30 +48,30 @@ st.markdown("""
         font-weight: 600;
     }
     .pred-box {
-        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-        padding: 26px;
-        border-radius: 12px;
-        color: white;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        padding: 24px;
+        border-radius: 10px;
+        color: #0f172a;
         text-align: center;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
         margin: 20px 0;
     }
     .pred-box h2 {
-        color: white !important;
-        margin: 0;
-        font-size: 34px;
-        font-weight: 800;
+        color: #0f172a !important;
+        margin: 4px 0;
+        font-size: 32px;
+        font-weight: 700;
     }
     .pred-box p {
-        color: #d1fae5 !important;
-        margin: 6px 0 0 0;
-        font-size: 16px;
+        color: #475569 !important;
+        margin: 4px 0 0 0;
+        font-size: 15px;
     }
     .waiting-box {
         background-color: #f8fafc;
-        border: 2px dashed #cbd5e1;
-        border-radius: 12px;
-        padding: 28px;
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        padding: 24px;
         text-align: center;
         color: #64748b;
         margin: 20px 0;
@@ -299,10 +298,10 @@ elif menu == "Metrik & Evaluasi Model":
     st.markdown("#### Scatter Plot: Harga Aktual vs Harga Prediksi")
 
     fig, ax = plt.subplots(figsize=(9, 5))
-    ax.scatter(data_pack['y_test'], data_pack['y_pred'], color='#2563eb', alpha=0.75, edgecolors='k', s=55, label='Sampel Data Uji')
+    ax.scatter(data_pack['y_test'], data_pack['y_pred'], color='#334155', alpha=0.75, edgecolors='k', s=50, label='Sampel Data Uji')
     min_v = min(data_pack['y_test'].min(), data_pack['y_pred'].min())
     max_v = max(data_pack['y_test'].max(), data_pack['y_pred'].max())
-    ax.plot([min_v, max_v], [min_v, max_v], 'r--', lw=2, label='Garis Ideal Prediksi Sempurna (y = x)')
+    ax.plot([min_v, max_v], [min_v, max_v], color='#64748b', linestyle='--', lw=2, label='Garis Ideal Prediksi Sempurna (y = x)')
     ax.set_xlabel('Harga Rumah Aktual (Juta Rp)', fontsize=11)
     ax.set_ylabel('Harga Rumah Prediksi (Juta Rp)', fontsize=11)
     ax.set_title(f"Perbandingan Nilai Aktual vs Prediksi Model (R² = {metrics['r2']*100:.2f}%)", fontsize=12, fontweight='bold')
@@ -325,7 +324,7 @@ else:
         st.markdown("#### Matriks Korelasi Fitur")
         corr = df.corr()
         fig_corr, ax_corr = plt.subplots(figsize=(6, 5))
-        sns.heatmap(corr, annot=True, fmt=".2f", cmap='Blues', cbar=True, ax=ax_corr, square=True)
+        sns.heatmap(corr, annot=True, fmt=".2f", cmap='Greys', cbar=True, ax=ax_corr, square=True)
         ax_corr.set_title("Korelasi Antar Fitur & Target", fontsize=11, fontweight='bold')
         st.pyplot(fig_corr)
         plt.close(fig_corr)
