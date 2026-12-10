@@ -12,26 +12,26 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 st.markdown("""
 <style>
     .main-header {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
-        padding: 20px 24px;
-        border-radius: 10px;
-        color: #0f172a;
+        background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+        padding: 22px 26px;
+        border-radius: 12px;
+        color: white;
         margin-bottom: 22px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     }
     .main-header h1 {
-        color: #0f172a !important;
+        color: white !important;
         margin: 0;
         font-size: 26px;
         font-weight: 700;
     }
     .main-header p {
-        color: #475569 !important;
+        color: #d1fae5 !important;
         margin: 5px 0 0 0;
         font-size: 14px;
     }
     .card {
-        background-color: #ffffff;
+        background-color: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 16px;
@@ -40,7 +40,7 @@ st.markdown("""
     .metric-value {
         font-size: 28px;
         font-weight: 700;
-        color: #0f172a;
+        color: #065f46;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -161,13 +161,13 @@ with tab2:
     col_m1.markdown(
         f'<div class="card"><p style="margin:0;color:#64748b;">Akurasi Model Aktif</p>'
         f'<div class="metric-value">{akurasi_aktif*100:.2f}%</div>'
-        f'<p style="margin:0;font-size:12px;color:#475569;">K = {k_val} | Split {int((1-test_size)*100)}:{int(test_size*100)}</p></div>',
+        f'<p style="margin:0;font-size:12px;color:#059669;">K = {k_val} | Split {int((1-test_size)*100)}:{int(test_size*100)}</p></div>',
         unsafe_allow_html=True,
     )
     col_m2.markdown(
         f'<div class="card"><p style="margin:0;color:#64748b;">K Terbaik (Akurasi Teratas)</p>'
         f'<div class="metric-value">K = {best_k}</div>'
-        f'<p style="margin:0;font-size:12px;color:#475569;">Akurasi: {best_acc*100:.2f}%</p></div>',
+        f'<p style="margin:0;font-size:12px;color:#2563eb;">Akurasi: {best_acc*100:.2f}%</p></div>',
         unsafe_allow_html=True,
     )
     col_m3.markdown(
@@ -182,7 +182,7 @@ with tab2:
         st.markdown("#### Confusion Matrix")
         fig_cm, ax_cm = plt.subplots(figsize=(5, 4))
         cm = confusion_matrix(y_test, y_pred, labels=class_labels)
-        sns.heatmap(cm, annot=True, fmt='d', cmap='Greys', ax=ax_cm, xticklabels=class_labels, yticklabels=class_labels)
+        sns.heatmap(cm, annot=True, fmt='d', cmap='Greens', ax=ax_cm, xticklabels=class_labels, yticklabels=class_labels)
         ax_cm.set_xlabel("Prediksi")
         ax_cm.set_ylabel("Aktual")
         st.pyplot(fig_cm)
@@ -197,7 +197,7 @@ with tab3:
     st.subheader("Kurva K & Eksperimen 3 Skenario")
 
     fig_curve, ax_curve = plt.subplots(figsize=(12, 4.5))
-    ax_curve.plot(range(1, 21), scores_k, marker='o', color='#334155', linewidth=2)
+    ax_curve.plot(range(1, 21), scores_k, marker='o', color='#059669', linewidth=2)
     ax_curve.set_xticks(range(1, 21))
     ax_curve.set_xlabel("Nilai K")
     ax_curve.set_ylabel("Nilai Akurasi")
